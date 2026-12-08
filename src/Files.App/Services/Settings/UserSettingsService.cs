@@ -42,6 +42,7 @@ namespace Files.App.Services.Settings
 	[JsonSerializable(typeof(CardsViewSizeKind))]
 	[JsonSerializable(typeof(GridViewSizeKind))]
 	[JsonSerializable(typeof(ColumnsViewSizeKind))]
+	[JsonSerializable(typeof(StatusBarHeightMode))]
 	internal sealed partial class UserSettingsJsonSerializationContext : JsonSerializerContext
 	{
 	}

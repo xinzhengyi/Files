@@ -104,8 +104,15 @@ namespace Files.App.UserControls
 		{
 			InitializeComponent();
 
-			ApplyStatusBarHeightMode();
-			UserSettingsService.AppearanceSettingsService.PropertyChanged += OnAppearanceSettingsChanged;
+			try
+			{
+				ApplyStatusBarHeightMode();
+				UserSettingsService.AppearanceSettingsService.PropertyChanged += OnAppearanceSettingsChanged;
+			}
+			catch
+			{
+				// Settings may not be available during early initialization; use defaults
+			}
 		}
 
 		private void OnAppearanceSettingsChanged(object? sender, PropertyChangedEventArgs e)
