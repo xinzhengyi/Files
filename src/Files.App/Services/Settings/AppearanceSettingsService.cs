@@ -153,6 +153,13 @@ namespace Files.App.Services.Settings
 		}
 
 		/// <inheritdoc/>
+		public StatusBarHeightMode StatusBarHeightMode
+		{
+			get => Get(StatusBarHeightMode.Normal);
+			set => Set(value);
+		}
+
+		/// <inheritdoc/>
 		public bool ShowTabActions
 		{
 			get => Get(true);

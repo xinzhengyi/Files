@@ -4630,6 +4630,17 @@
   <data name="ItemCountFormat" xml:space="preserve">
     <value>Item count format</value>
   </data>
+  <data name="StatusBarHeight" xml:space="preserve">
+    <value>Status bar height</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Normal</value>
+    <comment>Used to describe layout sizes</comment>
+  </data>
+  <data name="Comfortable" xml:space="preserve">
+    <value>Comfortable</value>
+    <comment>Used to describe layout sizes</comment>
+  </data>
   <data name="TotalCount" xml:space="preserve">
     <value>Total count</value>
   </data>

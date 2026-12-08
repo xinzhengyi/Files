@@ -62,9 +62,67 @@ namespace Files.App.UserControls
 		public static readonly DependencyProperty ShowInfoTextProperty =
 			DependencyProperty.Register(nameof(ShowInfoText), typeof(bool), typeof(StatusBar), new PropertyMetadata(false));
 
+		/// <summary>
+		/// Gets the height of the status bar in pixels, derived from <see cref="StatusBarHeightMode"/>.
+		/// </summary>
+		public double StatusBarHeight
+		{
+			get => (double)GetValue(StatusBarHeightProperty);
+			set => SetValue(StatusBarHeightProperty, value);
+		}
+
+		public static readonly DependencyProperty StatusBarHeightProperty =
+			DependencyProperty.Register(nameof(StatusBarHeight), typeof(double), typeof(StatusBar), new PropertyMetadata(32d));
+
+		/// <summary>
+		/// Gets the height of status bar buttons in pixels, derived from <see cref="StatusBarHeightMode"/>.
+		/// </summary>
+		public double StatusBarButtonHeight
+		{
+			get => (double)GetValue(StatusBarButtonHeightProperty);
+			set => SetValue(StatusBarButtonHeightProperty, value);
+		}
+
+		public static readonly DependencyProperty StatusBarButtonHeightProperty =
+			DependencyProperty.Register(nameof(StatusBarButtonHeight), typeof(double), typeof(StatusBar), new PropertyMetadata(24d));
+
+		/// <summary>
+		/// Gets the height of status bar dividers in pixels, derived from <see cref="StatusBarHeightMode"/>.
+		/// </summary>
+		public double StatusBarDividerHeight
+		{
+			get => (double)GetValue(StatusBarDividerHeightProperty);
+			set => SetValue(StatusBarDividerHeightProperty, value);
+		}
+
+		public static readonly DependencyProperty StatusBarDividerHeightProperty =
+			DependencyProperty.Register(nameof(StatusBarDividerHeight), typeof(double), typeof(StatusBar), new PropertyMetadata(18d));
+
+		private IUserSettingsService UserSettingsService { get; } = Ioc.Default.GetRequiredService<IUserSettingsService>();
+
 		public StatusBar()
 		{
 			InitializeComponent();
+
+			ApplyStatusBarHeightMode();
+			UserSettingsService.AppearanceSettingsService.PropertyChanged += OnAppearanceSettingsChanged;
+		}
+
+		private void OnAppearanceSettingsChanged(object? sender, PropertyChangedEventArgs e)
+		{
+			if (e.PropertyName == nameof(IAppearanceSettingsService.StatusBarHeightMode))
+				DispatcherQueue.TryEnqueue(ApplyStatusBarHeightMode);
+		}
+
+		private void ApplyStatusBarHeightMode()
+		{
+			var mode = UserSettingsService.AppearanceSettingsService.StatusBarHeightMode;
+			(StatusBarHeight, StatusBarButtonHeight, StatusBarDividerHeight) = mode switch
+			{
+				StatusBarHeightMode.Compact => (24d, 20d, 14d),
+				StatusBarHeightMode.Comfortable => (40d, 32d, 24d),
+				_ => (32d, 24d, 18d),
+			};
 		}
 
 		public Visibility ToVisibility(bool value)

@@ -113,6 +113,11 @@ namespace Files.App.Data.Contracts
 		StatusBarItemCountFormat StatusBarItemCountFormat { get; set; }
 
 		/// <summary>
+		/// Gets or sets a value indicating the height mode of the status bar.
+		/// </summary>
+		StatusBarHeightMode StatusBarHeightMode { get; set; }
+
+		/// <summary>
 		/// Gets or sets a value whether the tab actions button should be displayed.
 		/// </summary>
 		bool ShowTabActions { get; set; }

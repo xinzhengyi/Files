@@ -30,6 +30,9 @@ namespace Files.App.ViewModels.Settings
 		public Dictionary<HorizontalAlignment, string> ImageHorizontalAlignmentTypes { get; private set; } = [];
 
 		public Dictionary<StatusCenterVisibility, string> StatusCenterVisibilityOptions { get; private set; } = [];
+
+		public Dictionary<StatusBarHeightMode, string> StatusBarHeightOptions { get; private set; } = [];
+
 		public List<StatusBarItemCountFormatItem> StatusBarItemCountFormats { get; } =
 		[
 			new(Strings.TotalCount.GetLocalizedResource(), $"12 {Strings.Items.GetLocalizedFormatResource(12)}"),
@@ -102,6 +105,12 @@ namespace Files.App.ViewModels.Settings
 			StatusCenterVisibilityOptions.Add(StatusCenterVisibility.DuringOngoingFileOperations, Strings.DuringOngoingFileOperations.GetLocalizedResource());
 			SelectedStatusCenterVisibilityOption = StatusCenterVisibilityOptions[UserSettingsService.AppearanceSettingsService.StatusCenterVisibility];
 
+			// StatusBarHeight
+			StatusBarHeightOptions.Add(StatusBarHeightMode.Compact, Strings.Compact.GetLocalizedResource());
+			StatusBarHeightOptions.Add(StatusBarHeightMode.Normal, Strings.Normal.GetLocalizedResource());
+			StatusBarHeightOptions.Add(StatusBarHeightMode.Comfortable, Strings.Comfortable.GetLocalizedResource());
+			SelectedStatusBarHeightOption = StatusBarHeightOptions[UserSettingsService.AppearanceSettingsService.StatusBarHeightMode];
+
 			LoadAppThemeFontFamilyOptions();
 
 			SelectImageCommand = new RelayCommand(SelectBackgroundImage);
@@ -138,6 +147,9 @@ namespace Files.App.ViewModels.Settings
 					break;
 				case nameof(IAppearanceSettingsService.StatusBarItemCountFormat):
 					OnPropertyChanged(nameof(SelectedStatusBarItemCountFormatIndex));
+					break;
+				case nameof(IAppearanceSettingsService.StatusBarHeightMode):
+					SetProperty(ref selectedStatusBarHeightOption, StatusBarHeightOptions[settings.StatusBarHeightMode], nameof(SelectedStatusBarHeightOption));
 					break;
 			}
 			OnPropertyChanged(e.PropertyName);
@@ -460,6 +472,19 @@ namespace Files.App.ViewModels.Settings
 					UserSettingsService.AppearanceSettingsService.StatusBarItemCountFormat = (StatusBarItemCountFormat)value;
 
 					OnPropertyChanged();
+				}
+			}
+		}
+
+		private string selectedStatusBarHeightOption = null!;
+		public string SelectedStatusBarHeightOption
+		{
+			get => selectedStatusBarHeightOption;
+			set
+			{
+				if (SetProperty(ref selectedStatusBarHeightOption, value))
+				{
+					UserSettingsService.AppearanceSettingsService.StatusBarHeightMode = StatusBarHeightOptions.First(e => e.Value == value).Key;
 				}
 			}
 		}

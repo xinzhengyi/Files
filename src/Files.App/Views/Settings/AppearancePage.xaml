@@ -331,6 +331,13 @@
 							</uc:ComboBoxEx.ItemTemplate>
 						</uc:ComboBoxEx>
 					</wctcontrols:SettingsCard>
+					<!--  Status bar height  -->
+					<wctcontrols:SettingsCard Header="{helpers:ResourceString Name=StatusBarHeight}" IsEnabled="{x:Bind ViewModel.ShowStatusBar, Mode=OneWay}">
+						<uc:ComboBoxEx
+							AutomationProperties.Name="{helpers:ResourceString Name=StatusBarHeight}"
+							ItemsSource="{x:Bind ViewModel.StatusBarHeightOptions.Values}"
+							SelectedItem="{x:Bind ViewModel.SelectedStatusBarHeightOption, Mode=TwoWay}" />
+					</wctcontrols:SettingsCard>
 				</wctcontrols:SettingsExpander.Items>
 			</wctcontrols:SettingsExpander>
 		</StackPanel>
